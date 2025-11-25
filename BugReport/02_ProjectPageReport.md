@@ -27,7 +27,7 @@ Update "black" into "blank" in the HTML file
 
 ## Whom do you report/ Assign To/ Tags
 
-Tags: UI, Frontend, HTML, Project creation, Blank project creation
+Tags: UI, Frontend, HTML, Project creation, Blank project creation, BUG-001
 
 ## Priority
 
