@@ -4,11 +4,10 @@
 *** Settings ***
 Documentation	Issue Test scenario. CRUD Operation: Create, Read, Update, Delete
 
-# TODO: Write Precondition and Postcondition, Tags 
 
-Pre Condition	Tips: Project must be created by the user before 
-Post Condition	
-Tags
+Pre Condition	Open Browser	User must be logged in	Project must be created by the user before	
+Post Condition	Close Browser
+Tags	Issues, TS-4-Issue
 
 #******************* Common Variables ********************
 
@@ -17,7 +16,14 @@ Tags
 
 # NOTE: Please Remove your login credential before uploading Assignments
 
-# TODO: Write Issue creation field variables, Updated name of the issue
+Issue_main_page= https://gitlab.com/dashboard/issues
+Issue_detail_page= https://gitlab.com/aapelinilasto47/testi1/-/issues/1
+Project_name= Testi1
+Issue_type= Issue
+Issue_title= issue1
+New_issue_title= issue2
+Issue_desc= this is a test
+Issue_confid= Unchecked
 
 
 
@@ -29,7 +35,41 @@ Tags
 
 # Positive Test examples are below write test process steps for each below test case
 
-	Create issue,
- 	Update name of issue, 
-	Create second issue with privious updated name
+	Create issue
+		Go to Project issue page 	Issue_main_page
+		Press the "Select project to create issue"-button
+		Select the project with the name 	Project_name
+		Then Press the "New Issue in Testi1" - button
+		Enter Issue type			Issue_type
+		Enter Issue title			Issue_title
+		Enter Issue description		Issue_desc
+		Select Issue confidentaility	Issue_confid
+		Click "Create Issue" -button
+		Then you should be redirected to your newly created issue
+
+ 	Update name of issue
+		Go to Project issue page	Issue_detail_page
+		Press the "Edit" - button
+		Enter new name for issue	New_issue_title
+		Press "Save changes" - button
+		New name should appear on the issue
+
+	Create second issue with previous updated name
+		Go to Project issue page 	Issue_main_page
+		Press the "Select project to create issue"-button
+		Select the project with the name 	Project_name
+		Then Press the "New Issue in Testi1" - button
+		Enter Issue type			Issue_type
+		Enter Issue title			New_issue_title
+		Enter Issue description		Issue_desc
+		Select Issue confidentaility	Issue_confid
+		Click "Create Issue" -button
+		Then you should be redirected to your newly created issue. Multiple issues with a same name can be created.
+
     Delete first issue
+		Go to Project issue page	Issue_detail_page
+		Press the blue "Edit" - button
+		Then Press the three dots(Step 1 in picture(deleteissue.png)) and then click "Delete Issue".(Step 2 in picture(deleteissue.png))
+		Then confirm deletion by clicking "Delete issue" again
+		Then Issue should be deleted
+
