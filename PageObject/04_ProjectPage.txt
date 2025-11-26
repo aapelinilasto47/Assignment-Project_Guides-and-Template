@@ -3,15 +3,13 @@
 
 *** Settings ***
 
-# TODO: Write Dcocumentation e.g. Project Test scenario. CRUD Operation: Create, Read, Update, Delete
 
-Documentation	
+Documentation	Testing the CRUD(Create, Read, Update, Delete) operations in GitLab project creation
 
-# TODO: Write Precondition, Postcondition, Tags
 
-Pre Condition	 
-Post Condition	
-Tags
+Pre Condition	 Open Browser	Logged in with an existing account
+Post Condition	 Delete test projects	Close Browser
+Tags	Project, Project Creation, TS-3-Project
 
 #******************* Common Variables ********************
 
@@ -19,9 +17,14 @@ Tags
 
 # NOTE: Please Remove your login credential before uploading Assignments
 
-# TODO: Write Project creation field variables
-
-
+Creation_page_Blank= https://gitlab.com/projects/new#blank_project
+Creation_page_Template= https://gitlab.com/projects/new#create_from_template
+Project_name= testi1
+Template_project_name= testi2
+Project_template= Android
+Project_url= https://gitlab.com/aapelinilasto47
+Template_project_page= https://gitlab.com/aapelinilasto47/testi2
+Project_conf= Initialize repository with a README, Enable SAST
 
 #******************** Test Cases *************************
 
@@ -32,13 +35,53 @@ Tags
 # Positive Test examples are below write test process steps for each below test case
 
 	Create blank project
+		Go to blank project creation page 	Creation_page_Blank
+		Enter Project name					Project_name
+		Enter Project Url					Project_url		
+		Enter Project slug 					Project_name
+		Choose Visibility level				Private
+		Choose Project configuration		Project_conf
+		Press Create Project Button
+		There should appear a notification that says "Project 'Project_name' was successfully created"
+
 	Create template project 
+		Go to project creation with template-page	Creation_page_Template
+		Choose template		Project_template
+		Press Use Template Button
+		Enter Project name					Template_project_name
+		Enter Project Url					Project_url		
+		Enter Project slug 					Template_project_name
+		Choose Visibility level				Private
+		Choose Project configuration		Project_conf
+		Press Create Project Button
+		There should appear a notificiation that says "The project was successfully imported."
+
 	Update name of template project
+		Go to project page	Template_project_page
+		In the top right of the page, (projectsettings.png) click the three dots (step 1 in picture), then select "Project Settings" (step 2 in picture)
+		Then you can enter a new project name in the Project name field --> Testi3
+		After that, click "Save changes" -Button
+		Then a notification should appear, that says "Project 'Testi3' was successfully updated."
+
+
 	Delete template project
-	Valide that message is showing Project 'First project ' was successfully created.
+		Go to project page	Template_project_page
+		In the top right of the page, (projectsettings.png) click the three dots (step 1 in picture), then select "Project Settings" (step 2 in picture)
+		Scroll down to a red button "Delete project"
+		Select it and enter confirmation text that is displayed, then click "Delete Project"-button.
+		Confirmation of deletion should appear on screen, that says "This project is pending deletion, and will be deleted on XXXX-XX-XX."
+
 
 # Negative Test examples are below write test process steps for each below test case
 
 	Create a blank project with the previous same name
+		Go to blank project creation page 	Creation_page_Blank
+		Enter Project name					Project_name
+		Enter Project Url					Project_url		
+		Enter Project slug 					Project_name
+		Choose Visibility level				Private
+		Choose Project configuration		Project_conf
+		Press Create Project Button
+		Then there should be a error message which says "The form contains the following errors: Project namespace name has already been taken Name has already been taken Path has already been taken"
 
 
